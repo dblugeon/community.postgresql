@@ -1081,6 +1081,8 @@ def main():
         module.fail_json(msg="Publication of columns is supported by PostgreSQL 15 or greater")
     if rowfilters is not None and pg_srv_ver < 150000:
         module.fail_json(msg="Row filtering is supported by PostgreSQL 15 or greater")
+    if params and 'publish_via_partition_root' in params and pg_srv_ver < 130000:
+        module.fail_json(msg="publish_via_partition_root is supported by PostgreSQL 13 or greater")
     # Nothing was changed by default:
     changed = False
 
